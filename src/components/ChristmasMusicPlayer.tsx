@@ -9,7 +9,7 @@ const ChristmasMusicPlayer = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
 
   // Kevin MacLeod royalty-free Christmas music from Incompetech
-  const musicUrl = "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jingle%20Bells.mp3";
+  const musicUrl = "https://timbeek.com/media/1pfdy3kj/jingle-bells-8bit.mp3";
 
   const handleCanPlay = () => {
     setIsLoaded(true);
