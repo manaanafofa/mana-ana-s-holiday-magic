@@ -1,28 +1,34 @@
-import { useEffect, useState, useRef } from "react";
-import { Volume2, VolumeX, Music, Play, Pause } from "lucide-react";
+import { useState, useRef } from "react";
+import { Volume2, VolumeX, Play, Pause } from "lucide-react";
 
 const ChristmasMusicPlayer = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  // Free Christmas music - Jingle Bells style melody
-  const musicUrl = "https://upload.wikimedia.org/wikipedia/commons/e/e0/Jingle_Bells_Lucille_Bogan.ogg";
+  // Free Jingle Bells from Internet Archive
+  const musicUrl = "https://ia800905.us.archive.org/19/items/jaborama-jingle-bells/Jingle%20Bells.mp3";
 
-  useEffect(() => {
+  const handleCanPlay = () => {
+    setIsLoaded(true);
     if (audioRef.current) {
       audioRef.current.volume = 0.4;
     }
-  }, []);
+  };
 
   const togglePlay = () => {
     if (audioRef.current) {
       if (isPlaying) {
         audioRef.current.pause();
+        setIsPlaying(false);
       } else {
-        audioRef.current.play().catch(console.error);
+        audioRef.current.play()
+          .then(() => setIsPlaying(true))
+          .catch((error) => {
+            console.error("Error playing audio:", error);
+          });
       }
-      setIsPlaying(!isPlaying);
     }
   };
 
@@ -37,12 +43,15 @@ const ChristmasMusicPlayer = () => {
     <div className="fixed bottom-6 right-6 z-50">
       <audio
         ref={audioRef}
-        src={musicUrl}
         loop
         preload="auto"
+        onCanPlay={handleCanPlay}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-      />
+      >
+        <source src={musicUrl} type="audio/mpeg" />
+        Seu navegador não suporta o elemento de áudio.
+      </audio>
       
       <div className="glass-effect rounded-full p-3 flex items-center gap-2 animate-pulse-glow shadow-lg">
         <button
@@ -70,9 +79,9 @@ const ChristmasMusicPlayer = () => {
         </button>
         
         <div className="flex items-center gap-2 px-2">
-          <Music className="w-4 h-4 text-christmas-gold animate-bounce-soft" />
+          <span className="text-lg animate-bounce-soft">🎵</span>
           <span className="text-xs text-foreground/90 font-christmas whitespace-nowrap">
-            {isPlaying ? "🎵 Jingle Bells" : "🔔 Clique para ouvir"}
+            {isPlaying ? "A tocar..." : isLoaded ? "Clique ▶️" : "A carregar..."}
           </span>
         </div>
       </div>
