@@ -234,3 +234,15 @@
   }
 }
 
+
+/* Falling scorpions */
+@keyframes scorpion-fall {
+  0% { transform: translateY(-12vh) rotate(0); }
+  25% { transform: translate3d(var(--sway, 30px), 22vh, 0) rotate(calc(var(--spin, 360deg) * .25)); }
+  50% { transform: translate3d(calc(var(--sway, 30px) * -1), 50vh, 0) rotate(calc(var(--spin, 360deg) * .5)); }
+  75% { transform: translate3d(var(--sway, 30px), 80vh, 0) rotate(calc(var(--spin, 360deg) * .75)); }
+  100% { transform: translate3d(0, 112vh, 0) rotate(var(--spin, 360deg)); }
+}
+.animate-scorpion-fall {
+  animation: scorpion-fall var(--fall-duration, 9s) linear var(--fall-delay, 0s) infinite;
+}

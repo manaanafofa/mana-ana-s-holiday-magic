@@ -1,4 +1,6 @@
 import HeroSection from "@/components/HeroSection";
+import FallingScorpions from "@/components/FallingScorpions";
+import AnaPhotoBackground from "@/components/AnaPhotoBackground";
 import Snowflakes from "@/components/Snowflakes";
 import FloatingOrnaments from "@/components/FloatingOrnaments";
 import ChristmasMusicPlayer from "@/components/ChristmasMusicPlayer";
@@ -9,6 +11,8 @@ const Index = () => {
       <Snowflakes />
       <FloatingOrnaments />
       <HeroSection />
+      <AnaPhotoBackground />
+      <FallingScorpions />
       <ChristmasMusicPlayer />
     </main>
   );

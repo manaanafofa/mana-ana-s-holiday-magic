@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Heart } from "lucide-react";
 import christmasBackground from "@/assets/christmas-background.png";
+import FallingScorpions from "@/components/FallingScorpions";
+import AnaPhotoBackground from "@/components/AnaPhotoBackground";
 import Snowflakes from "@/components/Snowflakes";
 import FloatingOrnaments from "@/components/FloatingOrnaments";
 import ChristmasMusicPlayer from "@/components/ChristmasMusicPlayer";
@@ -25,6 +27,8 @@ const Dedicatoria = () => {
       </div>
 
       {/* Content */}
+      <AnaPhotoBackground />
+      <FallingScorpions />
       <section className="relative z-30 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
         {/* Back Button */}
         <Link
