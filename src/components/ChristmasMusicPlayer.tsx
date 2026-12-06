@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { Volume2, VolumeX, Play, Pause } from "lucide-react";
+import jingleBells from "@/assets/jingle-bells.mp3.asset.json";
 
 const ChristmasMusicPlayer = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -8,8 +9,8 @@ const ChristmasMusicPlayer = () => {
   const [hasError, setHasError] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  // Kevin MacLeod royalty-free Christmas music from Incompetech
-  const musicUrl = "https://timbeek.com/media/1pfdy3kj/jingle-bells-8bit.mp3";
+  // "Jingle Bells" by Kevin MacLeod (incompetech.com), CC BY 4.0
+  const musicUrl = jingleBells.url;
 
   const handleCanPlay = () => {
     setIsLoaded(true);
@@ -54,8 +55,7 @@ const ChristmasMusicPlayer = () => {
         src={musicUrl}
         loop
         preload="auto"
-        crossOrigin="anonymous"
-        onCanPlayThrough={handleCanPlay}
+        onCanPlay={handleCanPlay}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onError={handleError}
